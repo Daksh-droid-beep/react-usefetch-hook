@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 3 - DOM Implementation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .box {
+            width: 80px;
+            height: 50px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <h1 id="greeting">Hello</h1>
+
+    <!-- Boxes -->
+    <div class="box-container">
+        <div class="box" onclick="changeColor(this)">Red</div>
+        <div class="box" onclick="changeColor(this)">Blue</div>
+        <div class="box" onclick="changeColor(this)">Green</div>
+        <div class="box" onclick="changeColor(this)">Yellow</div>
+    </div>
+
+    <!-- Input + Button -->
+    <div class="input-container">
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="greetUser()">Greet</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function greetUser() {
+            const name = document.getElementById("nameInput").value;
+            if (name.trim() !== "") {
+                document.getElementById("greeting").innerText = "Hello, " + name;
+            }
+        }
+
+        function changeColor(box) {
+            const color = box.innerText.toLowerCase();
+            box.style.backgroundColor = color;
+        }
+    </script>
+
+</body>
+</html>

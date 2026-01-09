@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laundry Services Web App</title>
+
+<style>
+*{
+  margin:0; padding:0; box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+body{ background:#f7f9fc; }
+
+/* NAVBAR */
+nav{
+  height:70px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 60px;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+.user{
+  padding:8px 16px;
+  background:#e6f4ff;
+  color:#2196f3;
+  border-radius:20px;
+}
+
+/* HERO */
+.hero{
+  height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 80px;
+  background:#fff;
+}
+.hero-left{ width:50%; }
+.hero-left h1{
+  font-size:42px; color:#4a5568;
+}
+.hero-left span{ color:#2196f3; }
+.hero-left p{
+  margin:20px 0;
+  color:#718096;
+}
+.hero-left button{
+  padding:14px 30px;
+  border:none;
+  background:#2196f3;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+.hero-right img{ width:350px; }
+
+/* ACHIEVEMENTS */
+.achievements{
+  background:#42a5f5;
+  color:white;
+  display:flex;
+  justify-content:space-around;
+  padding:30px 0;
+}
+
+/* SERVICES + CART */
+.booking{
+  padding:60px;
+  display:flex;
+  gap:40px;
+}
+.services, .cart{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:50%;
+}
+.services div{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+.services button{
+  padding:5px 10px;
+}
+.cart table{
+  width:100%;
+  margin-bottom:15px;
+}
+.cart input{
+  width:100%;
+  margin:5px 0;
+  padding:6px;
+}
+.cart button{
+  width:100%;
+  padding:10px;
+  background:#5a67d8;
+  color:white;
+  border:none;
+  border-radius:6px;
+}
+
+/* QUALITY */
+.quality{
+  background:#fff;
+  padding:60px;
+  display:flex;
+  justify-content:space-around;
+}
+
+/* NEWSLETTER */
+.newsletter{
+  background:#42a5f5;
+  padding:40px;
+  text-align:center;
+  color:white;
+}
+.newsletter input{
+  padding:8px;
+  margin:5px;
+}
+
+/* FOOTER */
+footer{
+  background:#fff;
+  padding:40px;
+  display:flex;
+  justify-content:space-around;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <b>Logo</b>
+  <ul>
+    <li>Home</li>
+    <li>Services</li>
+    <li>About Us</li>
+    <li>Contact Us</li>
+  </ul>
+  <div class="user">Username</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Revitalize Your Clothes with Expert <span>Laundry Services!</span></h1>
+    <p>Premium cleaning, fast delivery and affordable pricing.</p>
+    <button onclick="scrollToBooking()">Book a service today!</button>
+  </div>
+  <div class="hero-right">
+    <img src="https://cdn-icons-png.flaticon.com/512/2933/2933186.png">
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements">
+  <div>15+<br>Services</div>
+  <div>240+<br>Customers</div>
+  <div>2+ Years<br>Experience</div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="services">
+    <h3>Our Services</h3><br>
+    <div>Dry Cleaning ₹200 <button onclick="addItem('Dry Cleaning',200)">Add</button></div>
+    <div>Wash & Fold ₹100 <button onclick="addItem('Wash & Fold',100)">Add</button></div>
+    <div>Ironing ₹50 <button onclick="addItem('Ironing',50)">Add</button></div>
+    <div>Stain Removal ₹150 <button onclick="addItem('Stain Removal',150)">Add</button></div>
+  </div>
+
+  <div class="cart">
+    <h3>Added Items</h3>
+    <table id="cartTable"></table>
+    <b>Total: ₹<span id="total">0</span></b><br><br>
+
+    <h4>Book Now</h4>
+    <input placeholder="Full Name">
+    <input placeholder="Email">
+    <input placeholder="Phone">
+    <button onclick="bookNow()">Book Now</button>
+    <p id="msg"></p>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section class="quality">
+  <div>Premium Services</div>
+  <div>Quick Support</div>
+  <div>Hassle Free Delivery</div>
+  <div>Affordable Prices</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h3>Subscribe to our Newsletter</h3><br>
+  <input placeholder="Full Name">
+  <input placeholder="Email">
+  <button>Subscribe</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><b>Logo</b><br>About Us</div>
+  <div>Important Links<br>Terms | FAQ</div>
+  <div>Contact<br>support@laundry.com</div>
+  <div>Follow Us</div>
+</footer>
+
+<script>
+let total = 0;
+function addItem(name, price){
+  const table = document.getElementById("cartTable");
+  table.innerHTML += `<tr><td>${name}</td><td>₹${price}</td></tr>`;
+  total += price;
+  document.getElementById("total").innerText = total;
+}
+function bookNow(){
+  document.getElementById("msg").innerText =
+  "Thank you For Booking the Service We will get back to you soon!";
+  alert("Confirmation Email Sent (Mock)");
+}
+function scrollToBooking(){
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
